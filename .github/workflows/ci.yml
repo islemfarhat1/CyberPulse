@@ -1,0 +1,46 @@
+name: CyberPulse CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run automated tests
+        run: python -m pytest -v
+
+      - name: Build Docker image
+        run: docker build -t cyberpulse:ci .
+
+      - name: Smoke test
+        run: |
+          docker run -d --name cyberpulse-ci -p 8000:8000 cyberpulse:ci
+          curl --fail --retry 15 --retry-all-errors --retry-delay 2 --max-time 5 http://localhost:8000/health
+
+      - name: Container logs
+        if: failure()
+        run: docker logs cyberpulse-ci || true
+
+      - name: Cleanup
+        if: always()
+        run: docker rm -f cyberpulse-ci || true
