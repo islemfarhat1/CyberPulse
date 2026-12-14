@@ -28,6 +28,11 @@ jobs:
 
       - name: Run automated tests
         run: python -m pytest -v
+            - name: Install Semgrep
+        run: pip install semgrep
+
+      - name: SAST security scan
+        run: semgrep scan --config p/python --config p/security-audit --error app/
 
       - name: Build Docker image
         run: docker build -t cyberpulse:ci .
