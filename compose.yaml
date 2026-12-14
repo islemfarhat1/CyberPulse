@@ -1,0 +1,7 @@
+services:
+  cyberpulse:
+    build: .
+    image: cyberpulse:1.0
+    ports:
+      - "127.0.0.1:8001:8000"
+    restart: unless-stopped
