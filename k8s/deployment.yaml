@@ -1,0 +1,44 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cyberpulse
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: cyberpulse
+  template:
+    metadata:
+      labels:
+        app: cyberpulse
+    spec:
+      containers:
+        - name: cyberpulse
+          image: islem01/cyberpulse:5661522fd28e2dc977c7a7e9080264cecc4ed31a
+          ports:
+            - containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
