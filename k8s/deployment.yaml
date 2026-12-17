@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: cyberpulse
-          image: islem01/cyberpulse:5661522fd28e2dc977c7a7e9080264cecc4ed31a
+          image: islem01/cyberpulse:observability-v1
           ports:
             - containerPort: 8000
           readinessProbe:

@@ -4,9 +4,17 @@ from app.nvd import fetch_vulnerabilities
 from app.rss import fetch_news
 from app.kev import fetch_kev
 from app.correlation import correlate
+from prometheus_fastapi_instrumentator import Instrumentator
+from app.observability import request_logging
+from app.tracing import setup_tracing
 
 app = FastAPI(title="CyberPulse", version="1.0.0")
+app.middleware("http")(request_logging)
 
+Instrumentator(
+    excluded_handlers=["/metrics", "/health"]
+).instrument(app).expose(app)
+tracer_provider = setup_tracing(app)
 
 def safe_fetch(function, *args):
     try:

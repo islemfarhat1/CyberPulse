@@ -1,0 +1,623 @@
+{
+    "id":  null,
+    "uid":  "cyberpulse-observability",
+    "title":  "CyberPulse - API Observability (Full)",
+    "tags":  [
+                 "cyberpulse",
+                 "devops",
+                 "kubernetes"
+             ],
+    "schemaVersion":  39,
+    "version":  1,
+    "refresh":  "15s",
+    "time":  {
+                 "from":  "now-15m",
+                 "to":  "now"
+             },
+    "timezone":  "browser",
+    "editable":  true,
+    "panels":  [
+                   {
+                       "id":  1,
+                       "title":  "Available CyberPulse Targets",
+                       "description":  "Number of successfully scraped targets; expected 2 for the current deployment.",
+                       "type":  "stat",
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "cyberpulse-prometheus"
+                                      },
+                       "gridPos":  {
+                                       "x":  0,
+                                       "y":  0,
+                                       "w":  6,
+                                       "h":  4
+                                   },
+                       "targets":  [
+                                       {
+                                           "refId":  "A",
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "cyberpulse-prometheus"
+                                                          },
+                                           "expr":  "sum(up{job=\"cyberpulse\"})",
+                                           "editorMode":  "code",
+                                           "instant":  true,
+                                           "range":  false,
+                                           "legendFormat":  "",
+                                           "format":  "time_series"
+                                       }
+                                   ],
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "short",
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "red",
+                                                                                                 "value":  null
+                                                                                             },
+                                                                                             {
+                                                                                                 "color":  "orange",
+                                                                                                 "value":  1
+                                                                                             },
+                                                                                             {
+                                                                                                 "color":  "green",
+                                                                                                 "value":  2
+                                                                                             }
+                                                                                         ]
+                                                                           }
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "options":  {
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "values":  false
+                                                         },
+                                       "colorMode":  "value",
+                                       "graphMode":  "none",
+                                       "textMode":  "auto",
+                                       "justifyMode":  "auto"
+                                   }
+                   },
+                   {
+                       "id":  2,
+                       "title":  "HTTP Requests - Selected Period",
+                       "description":  "Estimated increase over selected time range; counter resets handled.",
+                       "type":  "stat",
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "cyberpulse-prometheus"
+                                      },
+                       "gridPos":  {
+                                       "x":  6,
+                                       "y":  0,
+                                       "w":  6,
+                                       "h":  4
+                                   },
+                       "targets":  [
+                                       {
+                                           "refId":  "A",
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "cyberpulse-prometheus"
+                                                          },
+                                           "expr":  "sum(increase(http_requests_total{job=\"cyberpulse\"}[$__range]))",
+                                           "editorMode":  "code",
+                                           "instant":  true,
+                                           "range":  false,
+                                           "legendFormat":  "",
+                                           "format":  "time_series"
+                                       }
+                                   ],
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "short",
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "blue",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           },
+                                                            "decimals":  0
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "options":  {
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "values":  false
+                                                         },
+                                       "colorMode":  "value",
+                                       "graphMode":  "none",
+                                       "textMode":  "auto",
+                                       "justifyMode":  "auto"
+                                   }
+                   },
+                   {
+                       "id":  3,
+                       "title":  "Average Response Time - 5m",
+                       "description":  "Mean latency over five minutes; no traffic yields no meaningful latency.",
+                       "type":  "stat",
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "cyberpulse-prometheus"
+                                      },
+                       "gridPos":  {
+                                       "x":  12,
+                                       "y":  0,
+                                       "w":  6,
+                                       "h":  4
+                                   },
+                       "targets":  [
+                                       {
+                                           "refId":  "A",
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "cyberpulse-prometheus"
+                                                          },
+                                           "expr":  "sum(rate(http_request_duration_highr_seconds_sum{job=\"cyberpulse\"}[5m])) / sum(rate(http_request_duration_highr_seconds_count{job=\"cyberpulse\"}[5m]))",
+                                           "editorMode":  "code",
+                                           "instant":  true,
+                                           "range":  false,
+                                           "legendFormat":  "",
+                                           "format":  "time_series"
+                                       }
+                                   ],
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "s",
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "blue",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           }
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "options":  {
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "values":  false
+                                                         },
+                                       "colorMode":  "value",
+                                       "graphMode":  "none",
+                                       "textMode":  "auto",
+                                       "justifyMode":  "auto"
+                                   }
+                   },
+                   {
+                       "id":  4,
+                       "title":  "Server Error Rate - 5m",
+                       "description":  "5xx proportion; undefined without traffic.",
+                       "type":  "stat",
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "cyberpulse-prometheus"
+                                      },
+                       "gridPos":  {
+                                       "x":  18,
+                                       "y":  0,
+                                       "w":  6,
+                                       "h":  4
+                                   },
+                       "targets":  [
+                                       {
+                                           "refId":  "A",
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "cyberpulse-prometheus"
+                                                          },
+                                           "expr":  "100 * ((sum(rate(http_requests_total{job=\"cyberpulse\",status=\"5xx\"}[5m]))) or (0 * sum(rate(http_requests_total{job=\"cyberpulse\"}[5m])))) / (sum(rate(http_requests_total{job=\"cyberpulse\"}[5m])))",
+                                           "editorMode":  "code",
+                                           "instant":  true,
+                                           "range":  false,
+                                           "legendFormat":  "",
+                                           "format":  "time_series"
+                                       }
+                                   ],
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "percent",
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "green",
+                                                                                                 "value":  null
+                                                                                             },
+                                                                                             {
+                                                                                                 "color":  "orange",
+                                                                                                 "value":  1
+                                                                                             },
+                                                                                             {
+                                                                                                 "color":  "red",
+                                                                                                 "value":  5
+                                                                                             }
+                                                                                         ]
+                                                                           }
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "options":  {
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "values":  false
+                                                         },
+                                       "colorMode":  "value",
+                                       "graphMode":  "none",
+                                       "textMode":  "auto",
+                                       "justifyMode":  "auto"
+                                   }
+                   },
+                   {
+                       "id":  5,
+                       "title":  "HTTP Request Rate",
+                       "description":  "",
+                       "type":  "timeseries",
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "cyberpulse-prometheus"
+                                      },
+                       "gridPos":  {
+                                       "x":  0,
+                                       "y":  4,
+                                       "w":  12,
+                                       "h":  8
+                                   },
+                       "targets":  [
+                                       {
+                                           "refId":  "A",
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "cyberpulse-prometheus"
+                                                          },
+                                           "expr":  "sum(rate(http_requests_total{job=\"cyberpulse\"}[5m]))",
+                                           "editorMode":  "code",
+                                           "instant":  false,
+                                           "range":  true,
+                                           "legendFormat":  "Requests/s",
+                                           "format":  "time_series"
+                                       }
+                                   ],
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "reqps"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "options":  {
+                                       "legend":  {
+                                                      "showLegend":  true,
+                                                      "displayMode":  "list",
+                                                      "placement":  "bottom"
+                                                  },
+                                       "tooltip":  {
+                                                       "mode":  "multi"
+                                                   }
+                                   }
+                   },
+                   {
+                       "id":  6,
+                       "title":  "P95 Response Time",
+                       "description":  "",
+                       "type":  "timeseries",
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "cyberpulse-prometheus"
+                                      },
+                       "gridPos":  {
+                                       "x":  12,
+                                       "y":  4,
+                                       "w":  12,
+                                       "h":  8
+                                   },
+                       "targets":  [
+                                       {
+                                           "refId":  "A",
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "cyberpulse-prometheus"
+                                                          },
+                                           "expr":  "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_highr_seconds_bucket{job=\"cyberpulse\"}[5m])))",
+                                           "editorMode":  "code",
+                                           "instant":  false,
+                                           "range":  true,
+                                           "legendFormat":  "P95",
+                                           "format":  "time_series"
+                                       }
+                                   ],
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "s"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "options":  {
+                                       "legend":  {
+                                                      "showLegend":  true,
+                                                      "displayMode":  "list",
+                                                      "placement":  "bottom"
+                                                  },
+                                       "tooltip":  {
+                                                       "mode":  "multi"
+                                                   }
+                                   }
+                   },
+                   {
+                       "id":  7,
+                       "title":  "HTTP Status Distribution",
+                       "description":  "",
+                       "type":  "piechart",
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "cyberpulse-prometheus"
+                                      },
+                       "gridPos":  {
+                                       "x":  0,
+                                       "y":  12,
+                                       "w":  12,
+                                       "h":  8
+                                   },
+                       "targets":  [
+                                       {
+                                           "refId":  "A",
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "cyberpulse-prometheus"
+                                                          },
+                                           "expr":  "sum by (status) (increase(http_requests_total{job=\"cyberpulse\"}[$__range]))",
+                                           "editorMode":  "code",
+                                           "instant":  true,
+                                           "range":  false,
+                                           "legendFormat":  "{{status}}",
+                                           "format":  "time_series"
+                                       }
+                                   ],
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+                                                             {
+                                                                 "properties":  [
+                                                                                    {
+                                                                                        "id":  "color",
+                                                                                        "value":  {
+                                                                                                      "fixedColor":  "green",
+                                                                                                      "mode":  "fixed"
+                                                                                                  }
+                                                                                    }
+                                                                                ],
+                                                                 "matcher":  {
+                                                                                 "id":  "byName",
+                                                                                 "options":  "2xx"
+                                                                             }
+                                                             },
+                                                             {
+                                                                 "properties":  [
+                                                                                    {
+                                                                                        "id":  "color",
+                                                                                        "value":  {
+                                                                                                      "fixedColor":  "orange",
+                                                                                                      "mode":  "fixed"
+                                                                                                  }
+                                                                                    }
+                                                                                ],
+                                                                 "matcher":  {
+                                                                                 "id":  "byName",
+                                                                                 "options":  "4xx"
+                                                                             }
+                                                             },
+                                                             {
+                                                                 "properties":  [
+                                                                                    {
+                                                                                        "id":  "color",
+                                                                                        "value":  {
+                                                                                                      "fixedColor":  "red",
+                                                                                                      "mode":  "fixed"
+                                                                                                  }
+                                                                                    }
+                                                                                ],
+                                                                 "matcher":  {
+                                                                                 "id":  "byName",
+                                                                                 "options":  "5xx"
+                                                                             }
+                                                             }
+                                                         ]
+                                       },
+                       "options":  {
+                                       "pieType":  "donut",
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "values":  false,
+                                                             "fields":  ""
+                                                         },
+                                       "legend":  {
+                                                      "showLegend":  true,
+                                                      "displayMode":  "table",
+                                                      "placement":  "right"
+                                                  },
+                                       "displayLabels":  [
+                                                             "percent"
+                                                         ]
+                                   }
+                   },
+                   {
+                       "id":  8,
+                       "title":  "Requests by Endpoint",
+                       "description":  "",
+                       "type":  "bargauge",
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "cyberpulse-prometheus"
+                                      },
+                       "gridPos":  {
+                                       "x":  12,
+                                       "y":  12,
+                                       "w":  12,
+                                       "h":  8
+                                   },
+                       "targets":  [
+                                       {
+                                           "refId":  "A",
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "cyberpulse-prometheus"
+                                                          },
+                                           "expr":  "sum by (handler) (increase(http_requests_total{job=\"cyberpulse\"}[$__range]))",
+                                           "editorMode":  "code",
+                                           "instant":  true,
+                                           "range":  false,
+                                           "legendFormat":  "{{handler}}",
+                                           "format":  "time_series"
+                                       }
+                                   ],
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "short",
+                                                            "decimals":  0
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "options":  {
+                                       "orientation":  "horizontal",
+                                       "displayMode":  "gradient",
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "values":  false,
+                                                             "fields":  ""
+                                                         }
+                                   }
+                   },
+                   {
+                       "id":  9,
+                       "title":  "Kubernetes Pod Scrape Status",
+                       "description":  "Scrape reachability, not Kubernetes readiness.",
+                       "type":  "table",
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "cyberpulse-prometheus"
+                                      },
+                       "gridPos":  {
+                                       "x":  0,
+                                       "y":  20,
+                                       "w":  24,
+                                       "h":  7
+                                   },
+                       "targets":  [
+                                       {
+                                           "refId":  "A",
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "cyberpulse-prometheus"
+                                                          },
+                                           "expr":  "up{job=\"cyberpulse\"}",
+                                           "editorMode":  "code",
+                                           "instant":  true,
+                                           "range":  false,
+                                           "legendFormat":  "",
+                                           "format":  "table"
+                                       }
+                                   ],
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+                                                             {
+                                                                 "matcher":  {
+                                                                                 "id":  "byName",
+                                                                                 "options":  "Scrape status"
+                                                                             },
+                                                                 "properties":  [
+                                                                                    {
+                                                                                        "id":  "mappings",
+                                                                                        "value":  [
+                                                                                                      {
+                                                                                                          "type":  "value",
+                                                                                                          "options":  {
+                                                                                                                          "0":  {
+                                                                                                                                    "text":  "DOWN",
+                                                                                                                                    "color":  "red"
+                                                                                                                                },
+                                                                                                                          "1":  {
+                                                                                                                                    "text":  "UP",
+                                                                                                                                    "color":  "green"
+                                                                                                                                }
+                                                                                                                      }
+                                                                                                      }
+                                                                                                  ]
+                                                                                    },
+                                                                                    {
+                                                                                        "id":  "custom.cellOptions",
+                                                                                        "value":  {
+                                                                                                      "type":  "color-text"
+                                                                                                  }
+                                                                                    }
+                                                                                ]
+                                                             }
+                                                         ]
+                                       },
+                       "options":  {
+
+                                   },
+                       "transformations":  [
+                                               {
+                                                   "id":  "organize",
+                                                   "options":  {
+                                                                   "excludeByName":  {
+                                                                                         "Time":  true,
+                                                                                         "__name__":  true,
+                                                                                         "job":  true,
+                                                                                         "namespace":  true
+                                                                                     },
+                                                                   "renameByName":  {
+                                                                                        "Value":  "Scrape status",
+                                                                                        "pod":  "Pod",
+                                                                                        "instance":  "Endpoint"
+                                                                                    }
+                                                               }
+                                               }
+                                           ]
+                   }
+               ]
+}

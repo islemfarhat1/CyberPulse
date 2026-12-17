@@ -1,0 +1,442 @@
+﻿apiVersion: v1
+data:
+  cyberpulse-dashboard.json: "{\r\n    \"id\":  null,\r\n    \"uid\":  \"cyberpulse-observability\",\r\n
+    \   \"title\":  \"CyberPulse - API Observability (Full)\",\r\n    \"tags\":  [\r\n
+    \                \"cyberpulse\",\r\n                 \"devops\",\r\n                 \"kubernetes\"\r\n
+    \            ],\r\n    \"schemaVersion\":  39,\r\n    \"version\":  1,\r\n    \"refresh\":
+    \ \"15s\",\r\n    \"time\":  {\r\n                 \"from\":  \"now-15m\",\r\n
+    \                \"to\":  \"now\"\r\n             },\r\n    \"timezone\":  \"browser\",\r\n
+    \   \"editable\":  true,\r\n    \"panels\":  [\r\n                   {\r\n                       \"id\":
+    \ 1,\r\n                       \"title\":  \"Available CyberPulse Targets\",\r\n
+    \                      \"description\":  \"Number of successfully scraped targets;
+    expected 2 for the current deployment.\",\r\n                       \"type\":
+    \ \"stat\",\r\n                       \"datasource\":  {\r\n                                          \"type\":
+    \ \"prometheus\",\r\n                                          \"uid\":  \"cyberpulse-prometheus\"\r\n
+    \                                     },\r\n                       \"gridPos\":
+    \ {\r\n                                       \"x\":  0,\r\n                                       \"y\":
+    \ 0,\r\n                                       \"w\":  6,\r\n                                       \"h\":
+    \ 4\r\n                                   },\r\n                       \"targets\":
+    \ [\r\n                                       {\r\n                                           \"refId\":
+    \ \"A\",\r\n                                           \"datasource\":  {\r\n
+    \                                                             \"type\":  \"prometheus\",\r\n
+    \                                                             \"uid\":  \"cyberpulse-prometheus\"\r\n
+    \                                                         },\r\n                                           \"expr\":
+    \ \"sum(up{job=\\\"cyberpulse\\\"})\",\r\n                                           \"editorMode\":
+    \ \"code\",\r\n                                           \"instant\":  true,\r\n
+    \                                          \"range\":  false,\r\n                                           \"legendFormat\":
+    \ \"\",\r\n                                           \"format\":  \"time_series\"\r\n
+    \                                      }\r\n                                   ],\r\n
+    \                      \"fieldConfig\":  {\r\n                                           \"defaults\":
+    \ {\r\n                                                            \"unit\":  \"short\",\r\n
+    \                                                           \"thresholds\":  {\r\n
+    \                                                                              \"mode\":
+    \ \"absolute\",\r\n                                                                               \"steps\":
+    \ [\r\n                                                                                             {\r\n
+    \                                                                                                \"color\":
+    \ \"red\",\r\n                                                                                                 \"value\":
+    \ null\r\n                                                                                             },\r\n
+    \                                                                                            {\r\n
+    \                                                                                                \"color\":
+    \ \"orange\",\r\n                                                                                                 \"value\":
+    \ 1\r\n                                                                                             },\r\n
+    \                                                                                            {\r\n
+    \                                                                                                \"color\":
+    \ \"green\",\r\n                                                                                                 \"value\":
+    \ 2\r\n                                                                                             }\r\n
+    \                                                                                        ]\r\n
+    \                                                                          }\r\n
+    \                                                       },\r\n                                           \"overrides\":
+    \ [\r\n\r\n                                                         ]\r\n                                       },\r\n
+    \                      \"options\":  {\r\n                                       \"reduceOptions\":
+    \ {\r\n                                                             \"calcs\":
+    \ [\r\n                                                                           \"lastNotNull\"\r\n
+    \                                                                      ],\r\n
+    \                                                            \"fields\":  \"\",\r\n
+    \                                                            \"values\":  false\r\n
+    \                                                        },\r\n                                       \"colorMode\":
+    \ \"value\",\r\n                                       \"graphMode\":  \"none\",\r\n
+    \                                      \"textMode\":  \"auto\",\r\n                                       \"justifyMode\":
+    \ \"auto\"\r\n                                   }\r\n                   },\r\n
+    \                  {\r\n                       \"id\":  2,\r\n                       \"title\":
+    \ \"HTTP Requests - Selected Period\",\r\n                       \"description\":
+    \ \"Estimated increase over selected time range; counter resets handled.\",\r\n
+    \                      \"type\":  \"stat\",\r\n                       \"datasource\":
+    \ {\r\n                                          \"type\":  \"prometheus\",\r\n
+    \                                         \"uid\":  \"cyberpulse-prometheus\"\r\n
+    \                                     },\r\n                       \"gridPos\":
+    \ {\r\n                                       \"x\":  6,\r\n                                       \"y\":
+    \ 0,\r\n                                       \"w\":  6,\r\n                                       \"h\":
+    \ 4\r\n                                   },\r\n                       \"targets\":
+    \ [\r\n                                       {\r\n                                           \"refId\":
+    \ \"A\",\r\n                                           \"datasource\":  {\r\n
+    \                                                             \"type\":  \"prometheus\",\r\n
+    \                                                             \"uid\":  \"cyberpulse-prometheus\"\r\n
+    \                                                         },\r\n                                           \"expr\":
+    \ \"sum(increase(http_requests_total{job=\\\"cyberpulse\\\"}[$__range]))\",\r\n
+    \                                          \"editorMode\":  \"code\",\r\n                                           \"instant\":
+    \ true,\r\n                                           \"range\":  false,\r\n                                           \"legendFormat\":
+    \ \"\",\r\n                                           \"format\":  \"time_series\"\r\n
+    \                                      }\r\n                                   ],\r\n
+    \                      \"fieldConfig\":  {\r\n                                           \"defaults\":
+    \ {\r\n                                                            \"unit\":  \"short\",\r\n
+    \                                                           \"thresholds\":  {\r\n
+    \                                                                              \"mode\":
+    \ \"absolute\",\r\n                                                                               \"steps\":
+    \ [\r\n                                                                                             {\r\n
+    \                                                                                                \"color\":
+    \ \"blue\",\r\n                                                                                                 \"value\":
+    \ null\r\n                                                                                             }\r\n
+    \                                                                                        ]\r\n
+    \                                                                          },\r\n
+    \                                                           \"decimals\":  0\r\n
+    \                                                       },\r\n                                           \"overrides\":
+    \ [\r\n\r\n                                                         ]\r\n                                       },\r\n
+    \                      \"options\":  {\r\n                                       \"reduceOptions\":
+    \ {\r\n                                                             \"calcs\":
+    \ [\r\n                                                                           \"lastNotNull\"\r\n
+    \                                                                      ],\r\n
+    \                                                            \"fields\":  \"\",\r\n
+    \                                                            \"values\":  false\r\n
+    \                                                        },\r\n                                       \"colorMode\":
+    \ \"value\",\r\n                                       \"graphMode\":  \"none\",\r\n
+    \                                      \"textMode\":  \"auto\",\r\n                                       \"justifyMode\":
+    \ \"auto\"\r\n                                   }\r\n                   },\r\n
+    \                  {\r\n                       \"id\":  3,\r\n                       \"title\":
+    \ \"Average Response Time - 5m\",\r\n                       \"description\":  \"Mean
+    latency over five minutes; no traffic yields no meaningful latency.\",\r\n                       \"type\":
+    \ \"stat\",\r\n                       \"datasource\":  {\r\n                                          \"type\":
+    \ \"prometheus\",\r\n                                          \"uid\":  \"cyberpulse-prometheus\"\r\n
+    \                                     },\r\n                       \"gridPos\":
+    \ {\r\n                                       \"x\":  12,\r\n                                       \"y\":
+    \ 0,\r\n                                       \"w\":  6,\r\n                                       \"h\":
+    \ 4\r\n                                   },\r\n                       \"targets\":
+    \ [\r\n                                       {\r\n                                           \"refId\":
+    \ \"A\",\r\n                                           \"datasource\":  {\r\n
+    \                                                             \"type\":  \"prometheus\",\r\n
+    \                                                             \"uid\":  \"cyberpulse-prometheus\"\r\n
+    \                                                         },\r\n                                           \"expr\":
+    \ \"sum(rate(http_request_duration_highr_seconds_sum{job=\\\"cyberpulse\\\"}[5m]))
+    / sum(rate(http_request_duration_highr_seconds_count{job=\\\"cyberpulse\\\"}[5m]))\",\r\n
+    \                                          \"editorMode\":  \"code\",\r\n                                           \"instant\":
+    \ true,\r\n                                           \"range\":  false,\r\n                                           \"legendFormat\":
+    \ \"\",\r\n                                           \"format\":  \"time_series\"\r\n
+    \                                      }\r\n                                   ],\r\n
+    \                      \"fieldConfig\":  {\r\n                                           \"defaults\":
+    \ {\r\n                                                            \"unit\":  \"s\",\r\n
+    \                                                           \"thresholds\":  {\r\n
+    \                                                                              \"mode\":
+    \ \"absolute\",\r\n                                                                               \"steps\":
+    \ [\r\n                                                                                             {\r\n
+    \                                                                                                \"color\":
+    \ \"blue\",\r\n                                                                                                 \"value\":
+    \ null\r\n                                                                                             }\r\n
+    \                                                                                        ]\r\n
+    \                                                                          }\r\n
+    \                                                       },\r\n                                           \"overrides\":
+    \ [\r\n\r\n                                                         ]\r\n                                       },\r\n
+    \                      \"options\":  {\r\n                                       \"reduceOptions\":
+    \ {\r\n                                                             \"calcs\":
+    \ [\r\n                                                                           \"lastNotNull\"\r\n
+    \                                                                      ],\r\n
+    \                                                            \"fields\":  \"\",\r\n
+    \                                                            \"values\":  false\r\n
+    \                                                        },\r\n                                       \"colorMode\":
+    \ \"value\",\r\n                                       \"graphMode\":  \"none\",\r\n
+    \                                      \"textMode\":  \"auto\",\r\n                                       \"justifyMode\":
+    \ \"auto\"\r\n                                   }\r\n                   },\r\n
+    \                  {\r\n                       \"id\":  4,\r\n                       \"title\":
+    \ \"Server Error Rate - 5m\",\r\n                       \"description\":  \"5xx
+    proportion; undefined without traffic.\",\r\n                       \"type\":
+    \ \"stat\",\r\n                       \"datasource\":  {\r\n                                          \"type\":
+    \ \"prometheus\",\r\n                                          \"uid\":  \"cyberpulse-prometheus\"\r\n
+    \                                     },\r\n                       \"gridPos\":
+    \ {\r\n                                       \"x\":  18,\r\n                                       \"y\":
+    \ 0,\r\n                                       \"w\":  6,\r\n                                       \"h\":
+    \ 4\r\n                                   },\r\n                       \"targets\":
+    \ [\r\n                                       {\r\n                                           \"refId\":
+    \ \"A\",\r\n                                           \"datasource\":  {\r\n
+    \                                                             \"type\":  \"prometheus\",\r\n
+    \                                                             \"uid\":  \"cyberpulse-prometheus\"\r\n
+    \                                                         },\r\n                                           \"expr\":
+    \ \"100 * ((sum(rate(http_requests_total{job=\\\"cyberpulse\\\",status=\\\"5xx\\\"}[5m])))
+    or (0 * sum(rate(http_requests_total{job=\\\"cyberpulse\\\"}[5m])))) / (sum(rate(http_requests_total{job=\\\"cyberpulse\\\"}[5m])))\",\r\n
+    \                                          \"editorMode\":  \"code\",\r\n                                           \"instant\":
+    \ true,\r\n                                           \"range\":  false,\r\n                                           \"legendFormat\":
+    \ \"\",\r\n                                           \"format\":  \"time_series\"\r\n
+    \                                      }\r\n                                   ],\r\n
+    \                      \"fieldConfig\":  {\r\n                                           \"defaults\":
+    \ {\r\n                                                            \"unit\":  \"percent\",\r\n
+    \                                                           \"thresholds\":  {\r\n
+    \                                                                              \"mode\":
+    \ \"absolute\",\r\n                                                                               \"steps\":
+    \ [\r\n                                                                                             {\r\n
+    \                                                                                                \"color\":
+    \ \"green\",\r\n                                                                                                 \"value\":
+    \ null\r\n                                                                                             },\r\n
+    \                                                                                            {\r\n
+    \                                                                                                \"color\":
+    \ \"orange\",\r\n                                                                                                 \"value\":
+    \ 1\r\n                                                                                             },\r\n
+    \                                                                                            {\r\n
+    \                                                                                                \"color\":
+    \ \"red\",\r\n                                                                                                 \"value\":
+    \ 5\r\n                                                                                             }\r\n
+    \                                                                                        ]\r\n
+    \                                                                          }\r\n
+    \                                                       },\r\n                                           \"overrides\":
+    \ [\r\n\r\n                                                         ]\r\n                                       },\r\n
+    \                      \"options\":  {\r\n                                       \"reduceOptions\":
+    \ {\r\n                                                             \"calcs\":
+    \ [\r\n                                                                           \"lastNotNull\"\r\n
+    \                                                                      ],\r\n
+    \                                                            \"fields\":  \"\",\r\n
+    \                                                            \"values\":  false\r\n
+    \                                                        },\r\n                                       \"colorMode\":
+    \ \"value\",\r\n                                       \"graphMode\":  \"none\",\r\n
+    \                                      \"textMode\":  \"auto\",\r\n                                       \"justifyMode\":
+    \ \"auto\"\r\n                                   }\r\n                   },\r\n
+    \                  {\r\n                       \"id\":  5,\r\n                       \"title\":
+    \ \"HTTP Request Rate\",\r\n                       \"description\":  \"\",\r\n
+    \                      \"type\":  \"timeseries\",\r\n                       \"datasource\":
+    \ {\r\n                                          \"type\":  \"prometheus\",\r\n
+    \                                         \"uid\":  \"cyberpulse-prometheus\"\r\n
+    \                                     },\r\n                       \"gridPos\":
+    \ {\r\n                                       \"x\":  0,\r\n                                       \"y\":
+    \ 4,\r\n                                       \"w\":  12,\r\n                                       \"h\":
+    \ 8\r\n                                   },\r\n                       \"targets\":
+    \ [\r\n                                       {\r\n                                           \"refId\":
+    \ \"A\",\r\n                                           \"datasource\":  {\r\n
+    \                                                             \"type\":  \"prometheus\",\r\n
+    \                                                             \"uid\":  \"cyberpulse-prometheus\"\r\n
+    \                                                         },\r\n                                           \"expr\":
+    \ \"sum(rate(http_requests_total{job=\\\"cyberpulse\\\"}[5m]))\",\r\n                                           \"editorMode\":
+    \ \"code\",\r\n                                           \"instant\":  false,\r\n
+    \                                          \"range\":  true,\r\n                                           \"legendFormat\":
+    \ \"Requests/s\",\r\n                                           \"format\":  \"time_series\"\r\n
+    \                                      }\r\n                                   ],\r\n
+    \                      \"fieldConfig\":  {\r\n                                           \"defaults\":
+    \ {\r\n                                                            \"unit\":  \"reqps\"\r\n
+    \                                                       },\r\n                                           \"overrides\":
+    \ [\r\n\r\n                                                         ]\r\n                                       },\r\n
+    \                      \"options\":  {\r\n                                       \"legend\":
+    \ {\r\n                                                      \"showLegend\":  true,\r\n
+    \                                                     \"displayMode\":  \"list\",\r\n
+    \                                                     \"placement\":  \"bottom\"\r\n
+    \                                                 },\r\n                                       \"tooltip\":
+    \ {\r\n                                                       \"mode\":  \"multi\"\r\n
+    \                                                  }\r\n                                   }\r\n
+    \                  },\r\n                   {\r\n                       \"id\":
+    \ 6,\r\n                       \"title\":  \"P95 Response Time\",\r\n                       \"description\":
+    \ \"\",\r\n                       \"type\":  \"timeseries\",\r\n                       \"datasource\":
+    \ {\r\n                                          \"type\":  \"prometheus\",\r\n
+    \                                         \"uid\":  \"cyberpulse-prometheus\"\r\n
+    \                                     },\r\n                       \"gridPos\":
+    \ {\r\n                                       \"x\":  12,\r\n                                       \"y\":
+    \ 4,\r\n                                       \"w\":  12,\r\n                                       \"h\":
+    \ 8\r\n                                   },\r\n                       \"targets\":
+    \ [\r\n                                       {\r\n                                           \"refId\":
+    \ \"A\",\r\n                                           \"datasource\":  {\r\n
+    \                                                             \"type\":  \"prometheus\",\r\n
+    \                                                             \"uid\":  \"cyberpulse-prometheus\"\r\n
+    \                                                         },\r\n                                           \"expr\":
+    \ \"histogram_quantile(0.95, sum by (le) (rate(http_request_duration_highr_seconds_bucket{job=\\\"cyberpulse\\\"}[5m])))\",\r\n
+    \                                          \"editorMode\":  \"code\",\r\n                                           \"instant\":
+    \ false,\r\n                                           \"range\":  true,\r\n                                           \"legendFormat\":
+    \ \"P95\",\r\n                                           \"format\":  \"time_series\"\r\n
+    \                                      }\r\n                                   ],\r\n
+    \                      \"fieldConfig\":  {\r\n                                           \"defaults\":
+    \ {\r\n                                                            \"unit\":  \"s\"\r\n
+    \                                                       },\r\n                                           \"overrides\":
+    \ [\r\n\r\n                                                         ]\r\n                                       },\r\n
+    \                      \"options\":  {\r\n                                       \"legend\":
+    \ {\r\n                                                      \"showLegend\":  true,\r\n
+    \                                                     \"displayMode\":  \"list\",\r\n
+    \                                                     \"placement\":  \"bottom\"\r\n
+    \                                                 },\r\n                                       \"tooltip\":
+    \ {\r\n                                                       \"mode\":  \"multi\"\r\n
+    \                                                  }\r\n                                   }\r\n
+    \                  },\r\n                   {\r\n                       \"id\":
+    \ 7,\r\n                       \"title\":  \"HTTP Status Distribution\",\r\n                       \"description\":
+    \ \"\",\r\n                       \"type\":  \"piechart\",\r\n                       \"datasource\":
+    \ {\r\n                                          \"type\":  \"prometheus\",\r\n
+    \                                         \"uid\":  \"cyberpulse-prometheus\"\r\n
+    \                                     },\r\n                       \"gridPos\":
+    \ {\r\n                                       \"x\":  0,\r\n                                       \"y\":
+    \ 12,\r\n                                       \"w\":  12,\r\n                                       \"h\":
+    \ 8\r\n                                   },\r\n                       \"targets\":
+    \ [\r\n                                       {\r\n                                           \"refId\":
+    \ \"A\",\r\n                                           \"datasource\":  {\r\n
+    \                                                             \"type\":  \"prometheus\",\r\n
+    \                                                             \"uid\":  \"cyberpulse-prometheus\"\r\n
+    \                                                         },\r\n                                           \"expr\":
+    \ \"sum by (status) (increase(http_requests_total{job=\\\"cyberpulse\\\"}[$__range]))\",\r\n
+    \                                          \"editorMode\":  \"code\",\r\n                                           \"instant\":
+    \ true,\r\n                                           \"range\":  false,\r\n                                           \"legendFormat\":
+    \ \"{{status}}\",\r\n                                           \"format\":  \"time_series\"\r\n
+    \                                      }\r\n                                   ],\r\n
+    \                      \"fieldConfig\":  {\r\n                                           \"defaults\":
+    \ {\r\n                                                            \"unit\":  \"short\"\r\n
+    \                                                       },\r\n                                           \"overrides\":
+    \ [\r\n                                                             {\r\n                                                                 \"properties\":
+    \ [\r\n                                                                                    {\r\n
+    \                                                                                       \"id\":
+    \ \"color\",\r\n                                                                                        \"value\":
+    \ {\r\n                                                                                                      \"fixedColor\":
+    \ \"green\",\r\n                                                                                                      \"mode\":
+    \ \"fixed\"\r\n                                                                                                  }\r\n
+    \                                                                                   }\r\n
+    \                                                                               ],\r\n
+    \                                                                \"matcher\":
+    \ {\r\n                                                                                 \"id\":
+    \ \"byName\",\r\n                                                                                 \"options\":
+    \ \"2xx\"\r\n                                                                             }\r\n
+    \                                                            },\r\n                                                             {\r\n
+    \                                                                \"properties\":
+    \ [\r\n                                                                                    {\r\n
+    \                                                                                       \"id\":
+    \ \"color\",\r\n                                                                                        \"value\":
+    \ {\r\n                                                                                                      \"fixedColor\":
+    \ \"orange\",\r\n                                                                                                      \"mode\":
+    \ \"fixed\"\r\n                                                                                                  }\r\n
+    \                                                                                   }\r\n
+    \                                                                               ],\r\n
+    \                                                                \"matcher\":
+    \ {\r\n                                                                                 \"id\":
+    \ \"byName\",\r\n                                                                                 \"options\":
+    \ \"4xx\"\r\n                                                                             }\r\n
+    \                                                            },\r\n                                                             {\r\n
+    \                                                                \"properties\":
+    \ [\r\n                                                                                    {\r\n
+    \                                                                                       \"id\":
+    \ \"color\",\r\n                                                                                        \"value\":
+    \ {\r\n                                                                                                      \"fixedColor\":
+    \ \"red\",\r\n                                                                                                      \"mode\":
+    \ \"fixed\"\r\n                                                                                                  }\r\n
+    \                                                                                   }\r\n
+    \                                                                               ],\r\n
+    \                                                                \"matcher\":
+    \ {\r\n                                                                                 \"id\":
+    \ \"byName\",\r\n                                                                                 \"options\":
+    \ \"5xx\"\r\n                                                                             }\r\n
+    \                                                            }\r\n                                                         ]\r\n
+    \                                      },\r\n                       \"options\":
+    \ {\r\n                                       \"pieType\":  \"donut\",\r\n                                       \"reduceOptions\":
+    \ {\r\n                                                             \"calcs\":
+    \ [\r\n                                                                           \"lastNotNull\"\r\n
+    \                                                                      ],\r\n
+    \                                                            \"values\":  false,\r\n
+    \                                                            \"fields\":  \"\"\r\n
+    \                                                        },\r\n                                       \"legend\":
+    \ {\r\n                                                      \"showLegend\":  true,\r\n
+    \                                                     \"displayMode\":  \"table\",\r\n
+    \                                                     \"placement\":  \"right\"\r\n
+    \                                                 },\r\n                                       \"displayLabels\":
+    \ [\r\n                                                             \"percent\"\r\n
+    \                                                        ]\r\n                                   }\r\n
+    \                  },\r\n                   {\r\n                       \"id\":
+    \ 8,\r\n                       \"title\":  \"Requests by Endpoint\",\r\n                       \"description\":
+    \ \"\",\r\n                       \"type\":  \"bargauge\",\r\n                       \"datasource\":
+    \ {\r\n                                          \"type\":  \"prometheus\",\r\n
+    \                                         \"uid\":  \"cyberpulse-prometheus\"\r\n
+    \                                     },\r\n                       \"gridPos\":
+    \ {\r\n                                       \"x\":  12,\r\n                                       \"y\":
+    \ 12,\r\n                                       \"w\":  12,\r\n                                       \"h\":
+    \ 8\r\n                                   },\r\n                       \"targets\":
+    \ [\r\n                                       {\r\n                                           \"refId\":
+    \ \"A\",\r\n                                           \"datasource\":  {\r\n
+    \                                                             \"type\":  \"prometheus\",\r\n
+    \                                                             \"uid\":  \"cyberpulse-prometheus\"\r\n
+    \                                                         },\r\n                                           \"expr\":
+    \ \"sum by (handler) (increase(http_requests_total{job=\\\"cyberpulse\\\"}[$__range]))\",\r\n
+    \                                          \"editorMode\":  \"code\",\r\n                                           \"instant\":
+    \ true,\r\n                                           \"range\":  false,\r\n                                           \"legendFormat\":
+    \ \"{{handler}}\",\r\n                                           \"format\":  \"time_series\"\r\n
+    \                                      }\r\n                                   ],\r\n
+    \                      \"fieldConfig\":  {\r\n                                           \"defaults\":
+    \ {\r\n                                                            \"unit\":  \"short\",\r\n
+    \                                                           \"decimals\":  0\r\n
+    \                                                       },\r\n                                           \"overrides\":
+    \ [\r\n\r\n                                                         ]\r\n                                       },\r\n
+    \                      \"options\":  {\r\n                                       \"orientation\":
+    \ \"horizontal\",\r\n                                       \"displayMode\":  \"gradient\",\r\n
+    \                                      \"reduceOptions\":  {\r\n                                                             \"calcs\":
+    \ [\r\n                                                                           \"lastNotNull\"\r\n
+    \                                                                      ],\r\n
+    \                                                            \"values\":  false,\r\n
+    \                                                            \"fields\":  \"\"\r\n
+    \                                                        }\r\n                                   }\r\n
+    \                  },\r\n                   {\r\n                       \"id\":
+    \ 9,\r\n                       \"title\":  \"Kubernetes Pod Scrape Status\",\r\n
+    \                      \"description\":  \"Scrape reachability, not Kubernetes
+    readiness.\",\r\n                       \"type\":  \"table\",\r\n                       \"datasource\":
+    \ {\r\n                                          \"type\":  \"prometheus\",\r\n
+    \                                         \"uid\":  \"cyberpulse-prometheus\"\r\n
+    \                                     },\r\n                       \"gridPos\":
+    \ {\r\n                                       \"x\":  0,\r\n                                       \"y\":
+    \ 20,\r\n                                       \"w\":  24,\r\n                                       \"h\":
+    \ 7\r\n                                   },\r\n                       \"targets\":
+    \ [\r\n                                       {\r\n                                           \"refId\":
+    \ \"A\",\r\n                                           \"datasource\":  {\r\n
+    \                                                             \"type\":  \"prometheus\",\r\n
+    \                                                             \"uid\":  \"cyberpulse-prometheus\"\r\n
+    \                                                         },\r\n                                           \"expr\":
+    \ \"up{job=\\\"cyberpulse\\\"}\",\r\n                                           \"editorMode\":
+    \ \"code\",\r\n                                           \"instant\":  true,\r\n
+    \                                          \"range\":  false,\r\n                                           \"legendFormat\":
+    \ \"\",\r\n                                           \"format\":  \"table\"\r\n
+    \                                      }\r\n                                   ],\r\n
+    \                      \"fieldConfig\":  {\r\n                                           \"defaults\":
+    \ {\r\n                                                            \"unit\":  \"short\"\r\n
+    \                                                       },\r\n                                           \"overrides\":
+    \ [\r\n                                                             {\r\n                                                                 \"matcher\":
+    \ {\r\n                                                                                 \"id\":
+    \ \"byName\",\r\n                                                                                 \"options\":
+    \ \"Scrape status\"\r\n                                                                             },\r\n
+    \                                                                \"properties\":
+    \ [\r\n                                                                                    {\r\n
+    \                                                                                       \"id\":
+    \ \"mappings\",\r\n                                                                                        \"value\":
+    \ [\r\n                                                                                                      {\r\n
+    \                                                                                                         \"type\":
+    \ \"value\",\r\n                                                                                                          \"options\":
+    \ {\r\n                                                                                                                          \"0\":
+    \ {\r\n                                                                                                                                    \"text\":
+    \ \"DOWN\",\r\n                                                                                                                                    \"color\":
+    \ \"red\"\r\n                                                                                                                                },\r\n
+    \                                                                                                                         \"1\":
+    \ {\r\n                                                                                                                                    \"text\":
+    \ \"UP\",\r\n                                                                                                                                    \"color\":
+    \ \"green\"\r\n                                                                                                                                }\r\n
+    \                                                                                                                     }\r\n
+    \                                                                                                     }\r\n
+    \                                                                                                 ]\r\n
+    \                                                                                   },\r\n
+    \                                                                                   {\r\n
+    \                                                                                       \"id\":
+    \ \"custom.cellOptions\",\r\n                                                                                        \"value\":
+    \ {\r\n                                                                                                      \"type\":
+    \ \"color-text\"\r\n                                                                                                  }\r\n
+    \                                                                                   }\r\n
+    \                                                                               ]\r\n
+    \                                                            }\r\n                                                         ]\r\n
+    \                                      },\r\n                       \"options\":
+    \ {\r\n\r\n                                   },\r\n                       \"transformations\":
+    \ [\r\n                                               {\r\n                                                   \"id\":
+    \ \"organize\",\r\n                                                   \"options\":
+    \ {\r\n                                                                   \"excludeByName\":
+    \ {\r\n                                                                                         \"Time\":
+    \ true,\r\n                                                                                         \"__name__\":
+    \ true,\r\n                                                                                         \"job\":
+    \ true,\r\n                                                                                         \"namespace\":
+    \ true\r\n                                                                                     },\r\n
+    \                                                                  \"renameByName\":
+    \ {\r\n                                                                                        \"Value\":
+    \ \"Scrape status\",\r\n                                                                                        \"pod\":
+    \ \"Pod\",\r\n                                                                                        \"instance\":
+    \ \"Endpoint\"\r\n                                                                                    }\r\n
+    \                                                              }\r\n                                               }\r\n
+    \                                          ]\r\n                   }\r\n               ]\r\n}"
+kind: ConfigMap
+metadata:
+  name: grafana-dashboard
+  namespace: default
