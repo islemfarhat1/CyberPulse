@@ -1,3 +1,4 @@
+
 name: CyberPulse CI/CD
 
 on:
@@ -40,8 +41,69 @@ jobs:
 
       - name: Smoke test
         run: |
-          docker run -d --name cyberpulse-ci -p 8000:8000 cyberpulse:ci
+          docker run -d --name cyberpulse-ci -p 127.0.0.1:8000:8000 cyberpulse:ci
           curl --fail --retry 15 --retry-all-errors --retry-delay 2 --max-time 5 http://localhost:8000/health
+
+      - name: DAST security scan
+        run: |
+          mkdir -p reports/dast
+          chmod 777 reports/dast
+
+          result=0
+
+          docker run --rm \
+            --network host \
+            -v "$PWD/reports/dast:/zap/wrk/:rw" \
+            ghcr.io/zaproxy/zaproxy@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c \
+            zap-api-scan.py \
+            -t http://127.0.0.1:8000/openapi.json \
+            -f openapi \
+            -S \
+            -r zap-ci-report.html \
+            -J zap-ci-report.json || result=$?
+
+          if [ "$result" -eq 2 ]; then
+            echo "::warning::ZAP detected security warnings"
+          elif [ "$result" -ne 0 ]; then
+            exit "$result"
+          fi
+
+      - name: Upload DAST reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zap-security-reports
+          path: reports/dast/zap-ci-report.*
+
+      - name: Create Kubernetes cluster
+        uses: helm/kind-action@v1
+        with:
+          cluster_name: cyberpulse-ci
+
+      - name: Deploy to Kubernetes
+        run: |
+          kind load docker-image cyberpulse:ci --name cyberpulse-ci
+
+          kubectl set image --local \
+            -f k8s/deployment.yaml \
+            cyberpulse=cyberpulse:ci \
+            -o yaml | kubectl apply -f -
+
+          kubectl apply -f k8s/service.yaml
+
+          kubectl rollout status deployment/cyberpulse --timeout=180s
+          kubectl get pods
+          kubectl get services
+
+      - name: Kubernetes smoke test
+        run: |
+          kubectl port-forward service/cyberpulse 8002:80 > /tmp/port-forward.log 2>&1 &
+          PF_PID=$!
+          trap 'kill "$PF_PID" 2>/dev/null || true' EXIT
+
+          curl --fail --retry 15 --retry-all-errors \
+            --retry-delay 2 --max-time 5 \
+            http://localhost:8002/health
 
       - name: Container logs
         if: failure()
